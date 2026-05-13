@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: localmind_postgres
+    environment:
+      POSTGRES_USER: localmind
+      POSTGRES_PASSWORD: localmind
+      POSTGRES_DB: localmind
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: localmind_redis
+    ports:
+      - "6380:6379"
+
+  ollama:
+    image: ollama/ollama
+    container_name: localmind_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  postgres_data:
+  ollama_data:
